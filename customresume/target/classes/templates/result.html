@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Analysis Result</title>
+</head>
+<body>
+
+<h2>Suggestions</h2>
+
+<form action="/apply-ui" method="post">
+
+    <textarea name="resume" th:text="${resume}" hidden></textarea>
+
+    <div th:each="s, stat : ${suggestions}">
+        <input type="checkbox"
+               th:name="'selected[' + ${stat.index} + ']'"
+               checked/>
+
+        <strong th:text="${s.section}"></strong><br>
+        <span th:text="${s.improvement}"></span><br><br>
+
+        <input type="hidden"
+               th:name="'suggestions[' + ${stat.index} + '].section'"
+               th:value="${s.section}" />
+
+        <input type="hidden"
+               th:name="'suggestions[' + ${stat.index} + '].improvement'"
+               th:value="${s.improvement}" />
+    </div>
+
+<!--    <button type="submit">Apply Selected Changes</button>-->
+
+</form>
+
+</body>
+</html>

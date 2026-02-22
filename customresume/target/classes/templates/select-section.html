@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Select Section</title>
+    <meta charset="UTF-8">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e3a8a);
+            display: flex;
+            justify-content: center;
+            padding: 50px 20px;
+            color: white;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 40px;
+            border-radius: 12px;
+            width: 700px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+
+        h2, h3 {
+            text-align: center;
+        }
+
+        .section-option {
+            margin: 8px 0;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 6px;
+            border: none;
+            background: #334155;
+            color: white;
+            resize: none;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            background: #3b82f6;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #2563eb;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h2>Select Section To Improve</h2>
+
+    <form action="/generate-patches" method="post">
+
+        <input type="hidden" name="resume" th:value="${resume}" />
+
+        <div th:each="entry : ${sections}" class="section-option">
+            <input type="radio"
+                   name="sectionName"
+                   th:value="${entry.key}"
+                   required />
+            <span th:text="${entry.key}"></span>
+        </div>
+
+        <br/>
+
+        <h3>Paste Job Description</h3>
+
+        <textarea name="jobDesc"
+                  rows="6"
+                  placeholder="Paste job description here..."
+                  required></textarea>
+
+        <button type="submit">Generate AI Suggestions</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
